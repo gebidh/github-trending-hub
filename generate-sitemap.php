@@ -4,7 +4,7 @@
  * Usage: php generate-sitemap.php > sitemap.xml
  */
 
-$domain = 'DOMAIN_PLACEHOLDER';
+$domain = 'gebidh.github.io/github-trending-hub';
 
 $languages = ['', 'python', 'javascript', 'typescript', 'go', 'rust', 'java', 'cpp', 'c', 'ruby', 'swift', 'kotlin', 'php', 'vue', 'html', 'css', 'shell'];
 $periods = ['daily', 'weekly', 'monthly'];
