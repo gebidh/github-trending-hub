@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Trending Hub - GitHub 趋势榜 | 开源项目实时排行</title>
+    <meta name="description" content="GitHub Trending Hub 提供 GitHub 开源项目实时趋势排行：日榜、周榜、月榜。按编程语言筛选，发现最热门的开源项目。">
+    <meta name="keywords" content="GitHub Trending, GitHub 趋势, 开源项目排行, GitHub 热门项目, 开源排行榜">
+    <link rel="canonical" href="https://githubtrending.lessx.xyz/">
+    <link rel="alternate" hreflang="en" href="?lang=en">
+    <link rel="alternate" hreflang="zh" href="?lang=zh">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+</head>
+<body class="theme-light">
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                <span class="logo-text" data-i18n="siteName">GitHub Trending Hub</span>
+            </a>
+            <nav class="header-nav">
+                <a href="#" class="nav-link active" data-tab="daily" data-i18n="daily">日榜</a>
+                <a href="#" class="nav-link" data-tab="weekly" data-i18n="weekly">周榜</a>
+                <a href="#" class="nav-link" data-tab="monthly" data-i18n="monthly">月榜</a>
+            </nav>
+            <div class="header-actions">
+                <select id="langFilter" class="lang-select" aria-label="Filter by programming language">
+                    <option value="" data-i18n="allLanguages">全部语言</option>
+                    <option value="python">Python</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="typescript">TypeScript</option>
+                    <option value="go">Go</option>
+                    <option value="rust">Rust</option>
+                    <option value="java">Java</option>
+                    <option value="cpp">C++</option>
+                    <option value="c">C</option>
+                    <option value="ruby">Ruby</option>
+                    <option value="swift">Swift</option>
+                    <option value="kotlin">Kotlin</option>
+                    <option value="php">PHP</option>
+                    <option value="vue">Vue</option>
+                    <option value="html">HTML</option>
+                    <option value="css">CSS</option>
+                    <option value="shell">Shell</option>
+                    <option value="jupyter-notebook">Jupyter Notebook</option>
+                    <option value="dart">Dart</option>
+                    <option value="scala">Scala</option>
+                    <option value="elixir">Elixir</option>
+                    <option value="haskell">Haskell</option>
+                </select>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle dark/light mode">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+                <button id="langSwitch" class="lang-switch" aria-label="Switch language">
+                    <span class="lang-label">中</span>
+                    <span class="lang-divider">/</span>
+                    <span class="lang-label">EN</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="site-main">
+        <section class="hero">
+            <h1 class="hero-title" data-i18n="heroTitle">GitHub 开源项目趋势榜</h1>
+            <p class="hero-subtitle" data-i18n="heroSubtitle">发现 GitHub 上最热门的开源项目，追踪每日、每周、每月的技术趋势</p>
+        </section>
+
+        <section class="trending-section">
+            <div class="trending-header">
+                <h2 class="trending-title">
+                    <span data-i18n="trendingTitle">GitHub 趋势</span>
+                    <span class="trending-period" id="trendingPeriod"></span>
+                </h2>
+                <div class="trending-meta">
+                    <span class="update-time" id="updateTime"></span>
+                    <span class="repo-count" id="repoCount"></span>
+                </div>
+            </div>
+            <div class="repo-list" id="repoList">
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p data-i18n="loading">正在加载 GitHub 趋势数据...</p>
+                </div>
+            </div>
+            <div class="error-state" id="errorState" style="display:none">
+                <div class="error-icon">⚠️</div>
+                <p data-i18n="errorLoad">数据加载失败，请稍后重试</p>
+                <button class="retry-btn" onclick="fetchTrending()" data-i18n="retry">重新加载</button>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2 data-i18n="aboutTitle">关于 GitHub Trending Hub</h2>
+            <p data-i18n="aboutDesc">我们聚合 GitHub 官方 Trending 数据，帮助开发者快速发现最具增长潜力的开源项目。每日自动更新，支持按编程语言和不同时间维度筛选。</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🕐</div>
+                    <h3 data-i18n="feature1Title">实时更新</h3>
+                    <p data-i18n="feature1Desc">每日自动同步 GitHub 最新趋势数据</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3 data-i18n="feature2Title">多维度排行</h3>
+                    <p data-i18n="feature2Desc">日榜 / 周榜 / 月榜，不同时间窗口透视技术趋势</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3 data-i18n="feature3Title">语言筛选</h3>
+                    <p data-i18n="feature3Desc">按 20+ 主流编程语言精准筛选</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3 data-i18n="feature4Title">中英双语</h3>
+                    <p data-i18n="feature4Desc">中英文界面自由切换，服务全球开发者</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p data-i18n="footerDisclaimer">数据来源：GitHub Trending（非官方 API），仅供参考。所有仓库及其内容归属各自作者所有。</p>
+            <p class="footer-copy">&copy; 2026 GitHub Trending Hub. <span data-i18n="footerRights">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
